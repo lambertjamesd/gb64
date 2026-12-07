@@ -229,7 +229,7 @@ GB_DO_READ_FF:
     sub $at, ADDR, $at
     bgez $at, GB_DO_READ_REGISTERS # if ADDR >= 0xFE00
 
-    srl $at, ADDR, 12 # load bank in $at
+    addiu $at, $zero, 0x3c # bank F pointer byte offset (15 * 4)
 _GB_DO_READ_RAM:
     add $at, $at, Memory # lookup start of bank in array at Memory
     lw $at, 0($at) # load start of memory bank
